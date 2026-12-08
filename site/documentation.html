@@ -193,6 +193,7 @@ tr:last-child td{border:none}
 <pre>docker run -d --name otel-studio -p 3002:3002 \
   -e OTEL_ENDPOINT="http://your-collector:4317" \
   -e OTEL_PROTOCOL="grpc" \
+  -v otel-data:/data \
   ghcr.io/xplurdata/otel-studio:latest</pre>
 </div>
 
@@ -612,6 +613,7 @@ spec:
 <pre>docker run -d --name otel-studio -p 3002:3002 \
   -e RUM_TARGET_URL="https://your-site.example" \
   -v $(pwd)/rum-paths.json:/config/rum-paths.json:ro \
+  -v otel-data:/data \
   ghcr.io/xplurdata/otel-studio:latest-browser</pre>
 </div>
 

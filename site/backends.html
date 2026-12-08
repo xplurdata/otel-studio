@@ -128,6 +128,7 @@ docker run -d --name otelcol --network otel \
 docker run -d --name otel-studio --network otel -p 3002:3002 \
   -e ADMIN_PASS="choose-a-password" \
   -e OTEL_ENDPOINT="http://otelcol:4317" -e OTEL_PROTOCOL="grpc" \
+  -v otel-data:/data \
   ghcr.io/xplurdata/otel-studio:latest
 docker logs -f otelcol</code></pre>
 <p>Open <code>http://localhost:3002</code>, press <strong>Start</strong>, and watch the collector log. From there you can add processors, exporters and your real backend one stage at a time — see <a href="guides/test-otel-collector-configuration.html">how to test a collector configuration</a>.</p>

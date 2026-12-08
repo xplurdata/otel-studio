@@ -69,6 +69,7 @@ docker run -d --name otel-studio -p 3002:3002 \
   -e OTEL_ENDPOINT="http://your-collector:4317" \
   -e OTEL_PROTOCOL="grpc" \
   -e ADMIN_PASS="change-me" \
+  -v otel-data:/data \
   ghcr.io/xplurdata/otel-studio:latest
 ```
 
