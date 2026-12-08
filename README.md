@@ -58,7 +58,7 @@ Drop in a Docker image, point it at your Collector or backend, and see correlate
 - **Synthetic PII** — opt-in, per-scenario synthetic user data (RFC 2606 reserved domains only) for testing redaction/DLP pipelines
 - **Advanced scenario controls** — custom attributes, span duration overrides, weighted status codes
 - **Real system data** — optionally tail real log files and Docker container logs/metrics alongside simulated traffic
-- **Bearer token and request headers** per endpoint, stored encrypted and never shown again; OTLP over gRPC, HTTP protobuf or HTTP JSON
+- **Authentication per endpoint** (none, bearer, basic or API-key header, plus extra headers), stored encrypted and never shown again; wrong URLs and refused credentials are flagged on save, in Test and on the dashboard; OTLP over gRPC, HTTP protobuf or HTTP JSON
 - **Command-line mode and Job API** — run headless in CI or start and stop runs from another application; standard `OTEL_EXPORTER_OTLP_*` variables are read
 - **One-click stack presets** — Grafana Alloy, OpenTelemetry Collector, Elastic APM, Honeycomb, Jaeger, SigNoz, OpenObserve, Datadog, New Relic and Dynatrace
 
@@ -72,7 +72,9 @@ docker run -d --name otel-studio -p 3002:3002 \
   ghcr.io/xplurdata/otel-studio:latest
 ```
 
-Open `http://localhost:3002`, log in, pick a scenario, hit Start. There is no built-in destination: set `OTEL_ENDPOINT` as above, or add one on the **Endpoints** page, which also takes a bearer token and extra headers.
+Open `http://localhost:3002`, log in, pick a scenario, hit Start. There is no built-in destination: set `OTEL_ENDPOINT` as above, or add one on the **Endpoints** page, which also takes the authentication your backend needs (none, bearer token, basic auth or an API-key header) and extra headers.
+
+Keep your settings with a Docker named volume: `-v otel-data:/data`. The container runs as a non-root user, so a bind mount must be writable by uid 1000; if `/data` cannot be written the container stops at start with a message that says so. See [Keep your data](https://otel-studio.xplurdata.com/documentation.html#keep-your-data).
 
 Full setup, environment variables, and every feature documented at **[otel-studio.xplurdata.com/documentation.html](https://otel-studio.xplurdata.com/documentation.html)**.
 
