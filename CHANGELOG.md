@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [2.0.0] - 2026-11-15
 
 ### Added
+- Authentication choice per endpoint: None, Bearer token, Basic (user name and password) or an API key header; vendor presets pick the right method (OpenObserve Basic with stream name and organization, Dynatrace Bearer or Api-Token).
+- Endpoint checks: Save rejects URLs that cannot work and warns about likely mistakes. The gRPC Test sends a real empty export with the endpoint's credentials. The last export error shows on the endpoint card and as a Dashboard banner.
+- A clear start-up message when `/data` is not writable, and a "Keep your data" section in the documentation.
 - Bearer token and extra request headers per endpoint, both optional. Stored encrypted, never shown again after saving and never returned by the API, the live state stream or exports.
 - Command-line mode switches: `--header`, `--token-env`, `--attr`, `--signals`, `--hosts`, `--providers`, `--regions`, `--cpu`, `--mem`, `--os`, `--rate`, `--error-rate`. The standard `OTEL_EXPORTER_OTLP_ENDPOINT`, `_PROTOCOL` and `_HEADERS` variables are read too.
 - Job API (`node dist/api.js`, port 3100): start, list, inspect and stop runs from another application, up to 25 at once, protected by a required `API_TOKEN`.
@@ -24,6 +27,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Endpoint credentials are no longer part of the simulation state sent to the browser or saved in the database.
 
 ### Fixed
+- gRPC export with a token or headers failed with "Incorrect arguments passed".
+- Saved credentials are encrypted at rest and never returned by the API.
 - The product tour pointed at three sidebar items and the activity stream that no longer existed, so their highlights were missing; it now walks every control and page (15 steps), including Inject Incident, the six simulators, Stats and Settings, and keeps its card inside the window.
 - The Dashboard's simulator status showed five of the six simulators; AI Observability is now included.
 - The endpoint Test button showed a bare "error:" for an unreachable host; it now says why (for example "connect ECONNREFUSED").
